@@ -1,0 +1,6 @@
+{
+  "name": "Bustle",
+  "description": "Professional, high-tech hybrid transit system for KNUST campus featuring 3D bus tracking, premium booking, and real-time fleet oversight.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["3D UI", "Real-time Tracking", "Mobile Payments"]
+}

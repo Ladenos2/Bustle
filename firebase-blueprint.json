@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Student profile with wallet and gamification data",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "walletBalance": { "type": "number" },
+        "ecoPoints": { "type": "integer" },
+        "studentId": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "driver", "admin"] }
+      },
+      "required": ["name", "email", "walletBalance", "ecoPoints"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Bus or shuttle details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["free", "premium"] },
+        "modelUrl": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["name", "type", "capacity", "status"]
+    },
+    "LiveLocation": {
+      "title": "Live Location",
+      "description": "Real-time GPS coordinates of a vehicle",
+      "type": "object",
+      "properties": {
+        "vehicleId": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "bearing": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vehicleId", "lat", "lng", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Premium seat reservation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "seatId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "qrCode": { "type": "string" },
+        "amountPaid": { "type": "number" }
+      },
+      "required": ["userId", "vehicleId", "seatId", "timestamp", "amountPaid"]
+    },
+    "Report": {
+      "title": "Crowdsourced Report",
+      "description": "User report for ghost bus prediction",
+      "type": "object",
+      "properties": {
+        "vehicleId": { "type": "string" },
+        "type": { "type": "string", "enum": ["full", "arrived"] },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vehicleId", "type", "userId", "timestamp"]
+    },
+    "Driver": {
+      "title": "Driver Profile",
+      "description": "Bus driver credentials and assignment",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["on_duty", "off_duty"] },
+        "assignedVehicleId": { "type": "string" }
+      },
+      "required": ["name", "licenseNumber", "status"]
+    },
+    "MaintenanceLog": {
+      "title": "Maintenance Log",
+      "description": "Vehicle inspection and repair history",
+      "type": "object",
+      "properties": {
+        "vehicleId": { "type": "string" },
+        "type": { "type": "string", "enum": ["routine", "repair", "inspection"] },
+        "date": { "type": "string", "format": "date" },
+        "description": { "type": "string" },
+        "cost": { "type": "number" },
+        "performedBy": { "type": "string" }
+      },
+      "required": ["vehicleId", "type", "date", "description"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Fleet information"
+    },
+    "/drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Driver records"
+    },
+    "/maintenance_logs/{logId}": {
+      "schema": "MaintenanceLog",
+      "description": "Fleet maintenance history"
+    },
+    "/vehicles/{vehicleId}/locations/{locationId}": {
+      "schema": "LiveLocation",
+      "description": "High-frequency location updates per vehicle"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Premium seat bookings"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "User-submitted status reports"
+    }
+  }
+}
